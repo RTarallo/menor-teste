@@ -1,0 +1,12 @@
+.DS_Store
+.playwright-mcp/
+memory/
+MEMORY.md
+bot.json
+AGENTS.md
+CLAUDE.md
+*.env
+!*.env.example
+shots/
+node_modules/
+*.log

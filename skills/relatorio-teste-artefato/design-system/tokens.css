@@ -1,0 +1,47 @@
+/* ============================================================
+   Starbem · Design Tokens
+   Fonte única de verdade. Importe ou cole em qualquer protótipo.
+   Derivado do brandbook (ago/2025).
+   ============================================================ */
+:root{
+  /* --- Cores núcleo --- */
+  --st-orange:#ff5100;   /* principal · C0 M78 Y93 K0 */
+  --st-pink:#ed2e98;     /* C6 M76 Y0 K0 */
+  --st-off:#efefef;      /* off-white · C7 M5 Y6 K0 */
+  --st-purple:#8660ec;   /* C68 M67 Y0 K0 */
+  --st-deep:#461fae;     /* C90 M87 Y0 K0 */
+
+  /* --- Neutros derivados --- */
+  --st-white:#ffffff;
+  --st-ink:#1c1430;      /* texto principal sobre claro */
+  --st-ink-soft:#5a5470; /* texto secundário */
+  --st-line:#e6e2ec;     /* linhas/bordas */
+  --st-cream:#fff7f0;    /* fundo quente base */
+
+  /* --- Degradês de marca --- */
+  --grad-light: radial-gradient(120% 130% at 38% 42%, #ff5b07 0%, #ff8a3d 26%, #ffce9e 52%, #fff3e7 74%, #ffe6ec 100%);
+  --grad-calm:  linear-gradient(110deg, #ffb98a 0%, #ff9c8a 30%, #f0a8b6 55%, #cdb1e8 80%, #b79ae8 100%);
+  --grad-bold:  radial-gradient(120% 120% at 70% 35%, #ff7a00 0%, #ff5100 38%, #ff7438 62%, #ffb27a 100%);
+
+  /* --- Tipografia --- */
+  --font-display:"Funnel Display", Verdana, system-ui, sans-serif; /* fallback de sistema: Verdana */
+  --fs-display:clamp(2.6rem,6vw,4.6rem);
+  --fs-h1:clamp(2rem,4vw,3rem);
+  --fs-h2:1.5rem;
+  --fs-h3:1.125rem;
+  --fs-body:1rem;       /* 16px */
+  --fs-small:0.875rem;  /* 14px — mínimo p/ texto corrido */
+  --lh-tight:1.04;
+  --lh-body:1.6;
+
+  /* --- Grid 8px / raio múltiplos de 8 --- */
+  --sp-1:4px; --sp-2:8px; --sp-3:16px; --sp-4:24px; --sp-5:32px; --sp-6:48px; --sp-7:64px; --sp-8:96px;
+  --r-1:8px; --r-2:16px; --r-3:24px; --r-4:32px; --r-pill:999px;
+
+  /* --- Liquid Glass + elevação --- */
+  --glass-bg:rgba(255,255,255,.55);
+  --glass-brd:rgba(255,255,255,.7);
+  --glass-blur:blur(18px) saturate(140%);
+  --shadow-1:0 1px 2px rgba(28,20,48,.06), 0 8px 24px rgba(28,20,48,.06);
+  --shadow-2:0 2px 4px rgba(28,20,48,.08), 0 18px 48px rgba(70,31,174,.10);
+}

@@ -1,0 +1,140 @@
+<!-- Esqueleto do relatório. Substituir {{...}}. Colar o conteúdo de base.css dentro de <style>. Fonte: <link> Funnel Display do Google Fonts (único host de CSS permitido). -->
+<title>{{Nome curto da rodada}}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500;600;700&display=swap">
+<style>/* conteúdo de base.css */</style>
+<div class="w">
+
+<header class="hero"><h1>{{Objeto testado}}: <b>{{o que mudou / rodada}}</b></h1>
+<p>{{Ambiente (staging), preview/PR, data, como foi testado}}. Compara com a rodada anterior (<a href="{{link do artefato anterior}}">artefato anterior</a>). Dados de saúde só agregados.</p>
+<div class="stats">
+  <div class="stat"><b>{{N}}</b><span>perguntas reais</span></div>
+  <div class="stat"><b>{{ok}}</b><span>ok</span></div>
+  <div class="stat"><b>{{gap}}</b><span>com gap</span></div>
+  <div class="stat"><b>{{erros de montagem}}</b><span>erro de montagem (era {{R1}})</span></div>
+  <div class="stat"><b>{{corrigidos}}/{{repetidos}}</b><span>erros da rodada anterior corrigidos</span></div>
+</div></header>
+
+<nav><a href="#resumo">Resumo</a><a href="#gaps">Gaps</a><a href="#repetidos">Repetidos</a><a href="#f1">1. {{Fluxo 1}}</a><!-- um link por fluxo --><a href="#telas">Mobile</a><a href="#falta">Não verificado</a></nav>
+
+<section class="sec" id="resumo"><h2>Resumo: <b>rodada 1 × rodada 2</b></h2>
+<div class="sum">
+  <div class="good"><h4>Corrigido</h4><p>{{o que funcionou, em linguagem simples, com números}}</p></div>
+  <div class="badbox"><h4>Continua ou apareceu</h4><p>{{o que continua com problema, por dono}}</p></div>
+</div>
+<h3>Por fluxo</h3>
+<div class="tw"><table><tr><th>Fluxo</th><th>R1 perguntas</th><th>R1 erro de montagem</th><th>R2 perguntas</th><th>R2 ok</th><th>R2 com gap</th><th>R2 erro de montagem</th></tr>
+<tr><td><a href="#f1"><b>{{Fluxo}}</b></a></td><td>{{}}</td><td>{{}}</td><td>{{}}</td><td><span class="pill ok">{{ok}}</span></td><td><span class="pill bad">{{gap}}</span></td><td>{{}}</td></tr>
+<tr><td><b>Total</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></div>
+<h3>Por visual_type da response</h3>
+<div class="tw"><table><tr><th>visual_type</th><th>R1 perguntas</th><th>R1 ok</th><th>R1 com erro</th><th>R2 perguntas</th><th>R2 ok</th><th>R2 com gap</th><th>R2 erro de montagem</th></tr>
+<tr><td><code>barras</code></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><!-- ranking, tabela, linha, numero, definicao, sem visual, estado, sem resposta --></table></div>
+<p class="sub">Legenda: “com gap” = problema de dado, back, front ou produto; “erro de montagem” = só o front montando formato diferente do visual_type. Tabela com visual_type tabela está certa. {{tipos pedidos que o back não devolveu}}</p>
+<h3>Tempo de resposta</h3><p>Mediana {{}} s, mínimo {{}} s, máximo {{}} s. Sem erro HTTP, sem 503 e sem recusa de limite em {{N}} perguntas.</p></section>
+
+<section class="sec" id="gaps"><h2>Gaps <b>desta rodada</b></h2>
+<p class="sub">Gravidade: Alto quebra a leitura ou a confiança; Médio degrada ou contradiz; Baixo é polimento. Cada linha aponta os cards com print e payload.</p>
+<h3>Bug de front (montagem)</h3>
+<div class="tw"><table><tbody>
+<tr><td><span class="pill s-med">Médio</span></td><td><b>{{título do gap}}</b><p>{{por que, com o payload e o que o front fez}}</p><p class="ev">{{N}} pergunta(s): <a href="#c-{{id}}">{{id}}</a></p></td></tr>
+</tbody></table></div>
+<h3>Bug ou limite de back / dados</h3><div class="tw"><table><tbody><!-- mesmas linhas --></tbody></table></div>
+<h3>Decisão de produto pendente</h3><div class="tw"><table><tbody><!-- mesmas linhas --></tbody></table></div>
+<h3>Polimento (não contam como gap)</h3><div class="tw"><table><tbody><!-- pílula s-baixo --></tbody></table></div></section>
+
+<section class="sec" id="repetidos"><h2>Os {{16}} casos com <b>erro de montagem</b>, repetidos</h2>
+<p class="sub">Mesma pergunta da rodada anterior. A coluna R2 mostra o que o back mandou agora.</p>
+<div class="tw"><table><tr><th>Caso</th><th>R1 visual_type</th><th>R1 front</th><th>R2 visual_type</th><th>R2 front</th><th>Situação</th></tr>
+<tr><td><code>{{id R1}}</code><div class="mut">{{pergunta}}</div></td><td><code>{{}}</code></td><td><span class="pill bad">{{lista com aviso}}</span></td><td><code>{{}}</code></td><td><span class="pill ok">{{ranking}}</span></td><td>corrigido</td></tr>
+<tr class="sub"><td colspan="6"><details><summary>Ver antes × depois</summary><div class="cmp"><div><div class="ch bad">Rodada 1 (erro de montagem)</div><figure><a href="shots/r1-{{id}}.jpg" target="_blank"><img loading="lazy" src="shots/r1-{{id}}.jpg" alt="{{}}"></a><figcaption>{{}}</figcaption></figure></div><div><div class="ch ok">Rodada 2</div><figure>...</figure></div></div></details></td></tr>
+</table></div></section>
+
+<!-- UMA SEÇÃO POR FLUXO -->
+<section class="flow" id="f1"><div class="fnum">Fluxo 1</div><h2>{{Nome do fluxo}}</h2><p class="sub">{{Como o fluxo é acionado, contexto enviado, quantas perguntas de cada tipo}}</p>
+<div class="stats2"><div class="st"><b>{{n}}</b><span>perguntas</span></div><div class="st ok"><b>{{ok}}</b><span>ok</span></div><div class="st bad"><b>{{gap}}</b><span>com gap</span></div></div>
+<div class="sum"><div class="good"><h4>O que funcionou</h4><p>{{}}</p></div><div class="badbox"><h4>O que continua com problema</h4><p>{{}}</p></div></div>
+<div class="tw"><table><tr><th>visual_type</th><th>Perguntas</th><th>OK</th><th>Com gap</th></tr><tr><td><code>{{}}</code></td><td></td><td></td><td></td></tr></table></div>
+<details><summary>Contexto enviado em cada Aprofundar</summary><pre>{{JSON do contexto}}</pre></details>
+
+<h3>Perguntas com gap ({{N}})</h3>
+<!-- CARD DE GAP -->
+<article class="case gap" id="c-{{id}}">
+  <div class="chead"><span class="dot bad"></span><div><div class="q">“{{pergunta}}”</div><div class="meta"><code>{{id}}</code> · {{tempo}} s · contexto origem “{{}}”</div></div></div>
+  <div class="vtrow"><span class="vt">visual_type: <b>{{tipo}}</b></span><span class="pill s-med">{{gravidade}}</span><span class="pill own-front">front</span></div>
+  <div class="cmp">
+    <div><div class="ch bad">Agora</div><figure><a href="shots/{{id}}.jpg" target="_blank"><img loading="lazy" src="shots/{{id}}.jpg" alt="{{}}"></a><figcaption>Como o front mostrou ({{formato renderizado}})</figcaption></figure></div>
+    <div><div class="ch ok">Como deveria ser</div><figure>{{print de caso certo equivalente, ou da rodada anterior}}<figcaption>{{}}</figcaption></figure></div>
+  </div>
+  <div class="erro"><div class="et">{{Erro de montagem / título do gap}}</div>
+    <h5>Por que não saiu certo</h5><p>{{o que o back mandou (payload), o que o front montou, diferença item a item}}</p>
+    <p class="esp"><b>Ajuste sugerido:</b> {{linha esperada / quem ajusta}}</p></div>
+  <details><summary>Evidência técnica: request e response</summary>
+    <div class="lab">Request do front (token mascarado)</div><pre>POST <CAMINHO_PERGUNTAS>
+Authorization: Bearer ***
+x-app: <app>
+
+{{body}}</pre>
+    <div class="lab">POST → {{status}} em {{ms}} ms</div><pre>{{response do POST}}</pre>
+    <div class="lab">Etapas no polling</div><pre>{{etapa1  →  etapa2  →  ...}}</pre>
+    <div class="lab">GET final (200)</div><pre>{{response do GET final}}</pre></details>
+</article>
+
+<h3>Perguntas ok ({{N}}): abra para ver print e request/response</h3>
+<!-- LINHA OK -->
+<details class="okc" id="c-{{id}}"><summary><span class="dot"></span><span class="oq">{{pergunta}}</span><span class="vt">visual_type: <b>{{tipo}}</b></span><span class="mut">{{s}} s</span></summary>
+  <p><b>O que o front mostrou:</b> {{descrição objetiva: N barras, rótulo, valor e ordem iguais ao visual}}</p>
+  <div class="shots"><figure>{{print}}</figure></div>
+  <details><summary>Evidência técnica: request e response</summary>{{mesmos 4 blocos do card}}</details></details>
+</section>
+
+<section class="sec" id="telas"><h2>Teste em <b>390 px (mobile)</b></h2><p class="sub">{{overflow da página? rolagem interna de tabelas?}}</p><div class="shots">{{prints}}</div></section>
+
+<section class="sec" id="falta"><h2>O que <b>não foi verificado</b></h2><div class="box"><ul><li>{{item}}</li></ul></div></section>
+</div>
+
+<!-- ================= MÓDULOS DO RELATÓRIO COMPLETO (usar os que se aplicam) ================= -->
+
+<!-- M1. PLACAR NO HERO (dentro de .stats): total, certas, caíram no fallback, tempo mediano -->
+<div class="stats"><div class="stat"><b>{{N}}</b><span>perguntas reais</span></div><div class="stat"><b>{{N_ok}}</b><span>{{o que deu certo}}</span></div><div class="stat"><b>{{N_gap}}</b><span>{{o que falhou}}</span></div><div class="stat"><b>{{mediana}} s</b><span>tempo mediano</span></div></div>
+
+<!-- M2. TIPOS DE VISUAL: entrada × visual.tipo × resultado (uma linha por tipo, inclusive "sem visual", "estado", "outro tipo: não verificado") -->
+<section class="sec" id="visuais"><h2>Tipos de visual: <b>entrada × visual.tipo × resultado</b></h2>
+<div class="tw"><table><tr><th>Tipo</th><th>visual.tipo</th><th>Perguntas</th><th>O que o front desenhou</th><th>Resultado</th></tr>
+<tr><td><b>{{Ranking}}</b></td><td><code>ranking</code></td><td>{{perguntas}}</td><td>{{o que apareceu}}</td><td><span class="pill bad">não desenha</span></td></tr></table></div>
+<div class="bar3"><i class="g" style="width:{{pct_ok}}%"></i><i class="a" style="width:{{pct_parcial}}%"></i><i class="r" style="width:{{pct_falha}}%"></i></div>
+<details><summary>Tabela completa: {{N}} perguntas</summary><!-- fluxo | pergunta (link #c-id) | back visual.tipo | front (pílula) | segundos --></details></section>
+
+<!-- M3. MAPEAMENTO: por que cai no fallback (tipo do back × componente esperado × como desenhar × front hoje) -->
+<section class="sec" id="mapa"><h2>Por que <b>cai no fallback</b></h2><div class="tw"><table><tr><th>visual.tipo (back)</th><th>Componente esperado</th><th>Como desenhar</th><th>Front hoje</th></tr><tr><td><code>{{tipo}}</code></td><td>{{componente / frame do canvas}}</td><td>{{regra}}</td><td>{{desenha / parcial / não}}</td></tr></table></div></section>
+
+<!-- M4. GAPS POR GRAVIDADE com "Correção sugerida" (alternativa aos gaps por dono; pode usar os dois) -->
+<div class="gh"><h3>{{Grupo: Bug de front / Bug ou limite de back / Decisão de produto}}</h3></div><div class="tw"><table><tbody>
+<tr><td><span class="pill s-alto">Alto</span></td><td><b>{{título}}</b><p>{{o que acontece, com números}}</p><p><b>Correção sugerida:</b> {{ação}}</p><p class="ev">Evidência: <a href="#c-{{id}}">{{id}}</a></p></td></tr></tbody></table></div>
+
+<!-- M5. PAR "COMO ESTÁ" × "COMO DEVERIA SER" (mock refeito SÓ com números do payload real; citar o frame do canvas ou "sem frame, sugestão") -->
+<div class="cmp"><div class="cmp-top"><span class="cmp-k">veio no response</span> <code class="cmp-tipo">visual.tipo = "{{tipo}}"</code> <span>→ no canvas:</span> <code>{{frame}}</code></div>
+<div class="cmp-g"><div class="cmp-s cmp-now"><div class="cmp-l">Como está</div><a href="shots/{{id}}.jpg" target="_blank"><img loading="lazy" src="shots/{{id}}.jpg" alt="Como está hoje"></a></div>
+<div class="cmp-s cmp-ok"><div class="cmp-l">Como deveria ser</div><div class="cmp-mock"><h6>{{titulo da resposta}}</h6>
+<div class="ck-rk"><span class="n">1.</span><span>{{rótulo}}</span><span class="v">{{valor}}</span><span class="t"><i style="width:{{pct}}%"></i></span></div>
+<div class="ck-u">{{unidade do visual}}</div></div></div></div>
+<p class="cmp-cap">Montado com os números reais deste response, seguindo {{referência de design}}.</p></div>
+
+<!-- M6. CASO SIMPLES (fora de visual: limite_diario, estado sem título, rodapé "não informado") = card .case warn/bad com "Back respondeu" / "Front mostrou" / print -->
+
+<!-- M7. TESTE DE BACK, UMA PERGUNTA (details .qd): request, tempo, GET cru, gráfico desenhado só do payload, origem dos números -->
+<details class="qd" id="q-{{id}}"><summary><span class="dot"></span><b>{{pergunta}}</b><code>{{tipo}}</code><span class="meta">{{s}} s · {{n}} GETs</span></summary>
+<div class="lab">Request</div><pre>POST <CAMINHO_PERGUNTAS>
+Authorization: Bearer ***
+{{corpo}}</pre><div class="lab">GET final</div><pre>{{JSON}}</pre>
+<div class="lab">Origem dos números</div><div class="tw"><table><tr><th>id</th><th>rótulo</th><th>exibido</th><th>caminho</th></tr><tr><td class="mono">{{id}}</td><td>{{rotulo}}</td><td>{{exibido}}</td><td class="mono">{{origem.caminho}}</td></tr></table></div></details>
+
+<!-- M8. BORDAS E ERROS (tabela): caso | entrada | esperado | obtido | HTTP | resultado (401/403/404/422, pedido_id repetido, limite_diario, 503, timeout, conversa inexistente) -->
+<!-- M9. METODOLOGIA: login/conta, endpoints, intervalo e teto do polling, lotes em paralelo, avaliações de QA com comentário "Teste QA - ignorar", cota diária usada -->
+
+<!-- M10. CENÁRIOS COM PRINT (NPS / ID-xxxx): seção por empresa ou cenário; numerar; legenda diz ambiente, PR e o que foi alterado só no navegador -->
+<section class="sec" id="cenarios"><h2>{{ID-0000}} · <b>{{título}}</b></h2><p class="sub">{{PR, preview, ambiente}}</p>
+<div class="scn"><figure><div><span class="n">1</span><b>{{cenário}}</b></div><p>{{explicação curta}}</p><a href="shots/{{x}}.jpg" target="_blank"><img loading="lazy" src="shots/{{x}}.jpg" alt="{{cenário}}"></a><figcaption>{{ambiente · resposta da API alterada só no navegador, se for o caso}}</figcaption></figure></div>
+<details><summary>Logs: request e response por cenário</summary><pre>{{mascarado}}</pre></details></section>
+
+<!-- M11. NOTA DE FONTE E ESCOPO: o que ficou de fora de propósito (ex.: bugs de back/produto fora deste relatório) -->
+<p class="note">{{Escopo: o que este relatório cobre e o que deixou de fora, e por quê}}</p>

@@ -20,7 +20,7 @@ O modo padrão (chat, papo reto) e a tabela vivem em `CASOS-DE-PEDIDO.md`. O art
 - `CASOS-DE-PEDIDO.md`: catálogo de 20 pedidos típicos (PM e QA sênior) com o formato de saída de cada um; consultar para decidir o formato.
 
 ## Antes de montar
-- Carregar a skill `artifact-design` (contrato do artefato) e usar o Design System da Starbem desta pasta (`design-system/DESIGN-SYSTEM.md` e `tokens.css`).
+- Carregar a skill `artifact-design` (contrato do artefato) e usar o Design System desta pasta (`design-system/DESIGN-SYSTEM.md` e `tokens.css`).
 - HTML único, pt-BR, tema claro e escuro por tokens, 16 px de gutter, sem scroll horizontal da página; tabelas largas rolam dentro do próprio container.
 - Prints reduzidos (cerca de 760 px, JPEG qualidade ~60) e publicados como arquivos ao lado da página.
 - Atualizar o mesmo artefato (mesmo `url`) quando for nova rodada ou correção; não criar link novo sem motivo.

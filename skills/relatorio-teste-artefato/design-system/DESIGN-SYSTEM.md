@@ -1,4 +1,4 @@
-# Design System Starbem, abstraído para os relatórios de teste
+# Design System, abstraído para os relatórios de teste
 
 Tokens de marca em `tokens.css` e o que já está aplicado em `../base.css`. O logotipo não é distribuído aqui (marca registrada); use o oficial. Em conflito, vale o pedido do dono, depois este arquivo.
 

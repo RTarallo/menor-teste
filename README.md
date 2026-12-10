@@ -23,5 +23,8 @@ Agente de QA que valida tickets: lê a história, testa tudo o que ela promete (
 ## Regras
 Só staging. Token e credencial sempre mascarados. Dado de saúde só agregado. O agente não altera nada (comentário, label, PR) sem autorização do dono.
 
+## Licença
+MIT, ver `LICENSE`.
+
 ## Segurança
 Nunca commite `qa.env`, prints ou logs de teste. Rode um scanner de segredos antes de publicar.
